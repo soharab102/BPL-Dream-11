@@ -3,7 +3,7 @@ import logo from "../assets/logo.png";
 
 const Nav = () => {
   return (
-    <nav className=" bg-amber-200">
+    <nav className="bg-linear-65 from-sky-100 to-blue-300 h-20">
 
       <div className="flex justify-between container mx-auto">
         <img src={logo} alt="" className=""/>

@@ -1,6 +1,7 @@
-import React, { use } from "react";
+import React, { use, useState } from "react";
 import type { IplayerType } from "../../types/playerType";
 import AvailablePlayers from "./AvailablePlayers";
+import SelectedPlayer from "../SelectedPlayer";
 // import PlayerCard from "../PlayerCard/PlayerCard";
 
 interface playerProps {
@@ -9,26 +10,45 @@ interface playerProps {
 
 const Players = ({ playerPromise }: playerProps) => {
   // console.log(playerPromise);
-
   const players = use(playerPromise);
   console.log(players);
 
+  const [buttonType, setButtonType] = useState("available");
+
+  const handleButtonType = (type : "available" |"selected" ) => {
+    setButtonType(type);
+  };
+
   return (
     <div className="container mx-auto ">
-      <h1>Total Players : {players.length}</h1>
+      {/* <h1>Total Players : {players.length}</h1> */}
 
-      <div className="flex justify-between bg-amber-200 p-3">
+      <div className="flex justify-between bg-linear-65 from-sky-100 to-blue-300 p-3 mt-5">
         <h2 className="font-bold text-xl">Available PLayers </h2>
-        <div className="space-x-3">
-          <button className="btn btn-active btn-warning">Available</button>
-          <button className="btn btn-active">Selected</button>
+
+        <div className="">
+          <button
+            onClick={() => handleButtonType("available")}
+            className={`btn  ${buttonType === "available" ? "btn-success" : ""} rounded-r-none`}
+          >
+            Available
+          </button>
+
+          <button
+            onClick={() => handleButtonType("selected")}
+            className={`btn ${buttonType === "selected" ? "btn-success" : ""} rounded-l-none`}
+          >
+            Selected
+          </button>
         </div>
       </div>
 
-     
-        <AvailablePlayers players={players}></AvailablePlayers>
-      
-      
+
+      {buttonType === "available" ? (<AvailablePlayers players={players}></AvailablePlayers>) : (<SelectedPlayer></SelectedPlayer>)}
+
+
+
+
     </div>
   );
 };

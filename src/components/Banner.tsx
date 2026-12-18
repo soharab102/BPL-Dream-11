@@ -5,7 +5,7 @@ import bgShadow from "../assets/bg-shadow.png";
 const Banner = () => {
   return (
     <section
-      className="max-w-[1500px] mx-auto mt-5 rounded-2xl bg-cover bg-center
+      className="max-w-[1500px] mx-auto  rounded-2xl bg-cover bg-center
       bg-no-repeat min-h-[250px] md:min-h-[350px]
       flex flex-col items-center justify-center text-center p-5 bg-black"
       style={{ backgroundImage: `url(${bgShadow})` }}
