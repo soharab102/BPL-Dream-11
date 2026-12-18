@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Virat Kohli",
+    "country": "India",
+    "playertype": "Batsman",
+    "bowlingStyle": "Right-arm medium",
+    "battingStyle": "Right-hand bat",
+    "price": 210000000,
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Virat_Kohli_portrait.jpg"
+  },
+  {
+    "name": "Babar Azam",
+    "country": "Pakistan",
+    "playertype": "Batsman",
+    "bowlingStyle": "Right-arm off-break",
+    "battingStyle": "Right-hand bat",
+    "price": 180000000,
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Babar_Azam.png"
+  },
+  {
+    "name": "Shakib Al Hasan",
+    "country": "Bangladesh",
+    "playertype": "All-rounder",
+    "bowlingStyle": "Slow left-arm orthodox",
+    "battingStyle": "Left-hand bat",
+    "price": 150000000,
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Shakib_Al_Hasan_(1).jpg"
+  },
+  {
+    "name": "Jasprit Bumrah",
+    "country": "India",
+    "playertype": "Bowler",
+    "bowlingStyle": "Right-arm fast",
+    "battingStyle": "Right-hand bat",
+    "price": 190000000,
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Jasprit_Bumrah.jpg"
+  },
+  {
+    "name": "Jos Buttler",
+    "country": "England",
+    "playertype": "Wicketkeeper-Batsman",
+    "bowlingStyle": "Right-arm medium",
+    "battingStyle": "Right-hand bat",
+    "price": 200000000,
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Jos_Buttler_2017.jpg"
+  },
+  {
+    "name": "Kane Williamson",
+    "country": "New Zealand",
+    "playertype": "Batsman",
+    "bowlingStyle": "Right-arm off-break",
+    "battingStyle": "Right-hand bat",
+    "price": 120000000,
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kane_Williamson_in_2019.jpg"
+  },
+  {
+    "name": "Rashid Khan",
+    "country": "Afghanistan",
+    "playertype": "Bowler",
+    "bowlingStyle": "Right-arm leg-break",
+    "battingStyle": "Right-hand bat",
+    "price": 170000000,
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rashid_Khan.jpg"
+  },
+  {
+    "name": "Andre Russell",
+    "country": "West Indies",
+    "playertype": "All-rounder",
+    "bowlingStyle": "Right-arm fast",
+    "battingStyle": "Right-hand bat",
+    "price": 160000000,
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Andre_Russell.jpg"
+  },
+  {
+    "name": "Trent Boult",
+    "country": "New Zealand",
+    "playertype": "Bowler",
+    "bowlingStyle": "Left-arm fast-medium",
+    "battingStyle": "Left-hand bat",
+    "price": 110000000,
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Trent_Boult.jpg"
+  },
+  {
+    "name": "Litton Das",
+    "country": "Bangladesh",
+    "playertype": "Wicketkeeper-Batsman",
+    "bowlingStyle": "Right-arm off-break",
+    "battingStyle": "Right-hand bat",
+    "price": 90000000,
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Liton_Das_(1).jpg"
+  }
+]
