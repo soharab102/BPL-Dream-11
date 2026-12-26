@@ -1,7 +1,7 @@
 import React, { use, useState } from "react";
 import type { IplayerType } from "../../types/playerType";
 import AvailablePlayers from "./AvailablePlayers";
-import SelectedPlayer from "../SelectedPlayer";
+import SelectedPlayer from "./SelectedPlayer";
 // import PlayerCard from "../PlayerCard/PlayerCard";
 
 interface playerProps {
@@ -24,7 +24,7 @@ const Players = ({ playerPromise }: playerProps) => {
       {/* <h1>Total Players : {players.length}</h1> */}
 
       <div className="flex justify-between bg-linear-65 from-sky-100 to-blue-300 p-3 mt-5">
-        <h2 className="font-bold text-xl">Available PLayers </h2>
+        <h2 className="font-bold text-xl">{buttonType === "available" ?  "Available PLayers" : "Selected Player" }</h2>
 
         <div className="">
           <button

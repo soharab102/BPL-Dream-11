@@ -3,11 +3,17 @@ import type { IplayerType } from "../../types/playerType";
 import { TfiUser } from "react-icons/tfi";
 import { PiFlag } from "react-icons/pi";
 import { FaArrowRight } from "react-icons/fa";
+import { useState } from "react";
 
 const PlayerCard = ({ player }: { player: IplayerType }) => {
+  const [isSelected, setIsSeletected] = useState(false);
+
+  const handleClick = (value: true | false) => {
+    setIsSeletected(value);
+  };
+
   return (
     <div className="group bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
-
       {/* Player Image */}
       <div className="relative overflow-hidden">
         <img
@@ -34,7 +40,6 @@ const PlayerCard = ({ player }: { player: IplayerType }) => {
 
       {/* Player Information */}
       <div className="p-5">
-
         {/* Name */}
         <div className="flex items-center gap-2 mb-3">
           <TfiUser className="text-xl text-amber-500" />
@@ -68,11 +73,14 @@ const PlayerCard = ({ player }: { player: IplayerType }) => {
         </div>
 
         {/* Button */}
-        <button className="w-full flex justify-center items-center gap-2 bg-gray-900 text-white py-3 rounded-xl font-semibold hover:bg-amber-400 hover:text-gray-900 transition-all duration-300 group/btn">
-          Choose Player
-          <FaArrowRight className="group-hover/btn:translate-x-1 transition-transform" />
+        <button
+          onClick={() => handleClick(true)}
+          disabled={isSelected=== true ? true : false}
+          className="w-full flex justify-center items-center gap-2 bg-gray-900 text-white py-3 rounded-xl hover:bg-amber-400 hover:text-gray-900 transition-all duration-300 group/btn disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {/* <FaArrowRight className="group-hover/btn:translate-x-1 transition-transform" /> */}
+          {isSelected === true ? "Selected" : "Choose Player"}
         </button>
-
       </div>
     </div>
   );
