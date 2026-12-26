@@ -13,7 +13,7 @@ const playerPromise = async (): Promise<IplayerType[]> => {
 function App() {
   // const playersPromise = playerFetch();
 
-  const [coin, setCoin] = useState(5000);
+  const [coin, setCoin] = useState(1500);
 
   // console.log(playerPromise);
 

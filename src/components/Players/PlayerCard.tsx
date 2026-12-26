@@ -4,6 +4,7 @@ import { TfiUser } from "react-icons/tfi";
 import { PiFlag } from "react-icons/pi";
 // import { FaArrowRight } from "react-icons/fa";
 import { useState, type Dispatch, type SetStateAction } from "react";
+import { toast } from "react-toastify";
 
 interface IplayerCardProps{
   player : IplayerType;
@@ -21,11 +22,17 @@ const PlayerCard = ({ player ,coin, setCoin}: IplayerCardProps) => {
   };
 
 const handleSelectPlayer = () => {
+
+const newCoinPrice = coin - player.price;
+if (newCoinPrice < 0) {
+  toast.error("Need more coins in your wallet to purchase!");
+  return;
+} 
+  setCoin(newCoinPrice);
   setIsSelected(true);
+  toast.success(`${player.name} is purchased successfully.`);
 
-const newPrice = coin - player.price;
 
-  setCoin(newPrice);
 
 }
 
