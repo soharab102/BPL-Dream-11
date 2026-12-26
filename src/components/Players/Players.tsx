@@ -1,4 +1,9 @@
-import React, { use, useState } from "react";
+import React, {
+  use,
+  useState,
+  type Dispatch,
+  type SetStateAction,
+} from "react";
 import type { IplayerType } from "../../types/playerType";
 import AvailablePlayers from "./AvailablePlayers";
 import SelectedPlayer from "./SelectedPlayer";
@@ -6,16 +11,18 @@ import SelectedPlayer from "./SelectedPlayer";
 
 interface playerProps {
   playerPromise: Promise<IplayerType[]>;
+  coin: number;
+  setCoin: Dispatch<SetStateAction<number>>;
 }
 
-const Players = ({ playerPromise }: playerProps) => {
+const Players = ({ playerPromise, coin, setCoin }: playerProps) => {
   // console.log(playerPromise);
   const players = use(playerPromise);
   console.log(players);
 
   const [buttonType, setButtonType] = useState("available");
 
-  const handleButtonType = (type : "available" |"selected" ) => {
+  const handleButtonType = (type: "available" | "selected") => {
     setButtonType(type);
   };
 
@@ -24,7 +31,9 @@ const Players = ({ playerPromise }: playerProps) => {
       {/* <h1>Total Players : {players.length}</h1> */}
 
       <div className="flex justify-between bg-linear-65 from-sky-100 to-blue-300 p-3 mt-5">
-        <h2 className="font-bold text-xl">{buttonType === "available" ?  "Available PLayers" : "Selected Player" }</h2>
+        <h2 className="font-bold text-xl">
+          {buttonType === "available" ? "Available PLayers" : "Selected Player"}
+        </h2>
 
         <div className="">
           <button
@@ -43,12 +52,15 @@ const Players = ({ playerPromise }: playerProps) => {
         </div>
       </div>
 
-
-      {buttonType === "available" ? (<AvailablePlayers players={players}></AvailablePlayers>) : (<SelectedPlayer></SelectedPlayer>)}
-
-
-
-
+      {buttonType === "available" ? (
+        <AvailablePlayers
+          players={players}
+          coin={coin}
+          setCoin={setCoin}
+        ></AvailablePlayers>
+      ) : (
+        <SelectedPlayer></SelectedPlayer>
+      )}
     </div>
   );
 };

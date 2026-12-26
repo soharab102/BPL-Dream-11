@@ -2,15 +2,43 @@ import type { IplayerType } from "../../types/playerType";
 
 import { TfiUser } from "react-icons/tfi";
 import { PiFlag } from "react-icons/pi";
-import { FaArrowRight } from "react-icons/fa";
-import { useState } from "react";
+// import { FaArrowRight } from "react-icons/fa";
+import { useState, type Dispatch, type SetStateAction } from "react";
 
-const PlayerCard = ({ player }: { player: IplayerType }) => {
+interface IplayerCardProps{
+  player : IplayerType;
+  coin: number;
+  setCoin: Dispatch<SetStateAction<number>>;
+}
+
+
+
+const PlayerCard = ({ player ,coin, setCoin}: IplayerCardProps) => {
   const [isSelected, setIsSeletected] = useState(false);
 
-  const handleClick = (value: true | false) => {
+  const setIsSelected = (value: true | false) => {
     setIsSeletected(value);
   };
+
+const handleSelectPlayer = () => {
+  setIsSelected(true);
+
+const newPrice = coin - player.price;
+
+  setCoin(newPrice);
+
+}
+
+
+
+
+
+
+
+
+
+
+
 
   return (
     <div className="group bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
@@ -74,8 +102,8 @@ const PlayerCard = ({ player }: { player: IplayerType }) => {
 
         {/* Button */}
         <button
-          onClick={() => handleClick(true)}
-          disabled={isSelected=== true ? true : false}
+          onClick={ handleSelectPlayer}
+          disabled={isSelected === true ? true : false}
           className="w-full flex justify-center items-center gap-2 bg-gray-900 text-white py-3 rounded-xl hover:bg-amber-400 hover:text-gray-900 transition-all duration-300 group/btn disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {/* <FaArrowRight className="group-hover/btn:translate-x-1 transition-transform" /> */}

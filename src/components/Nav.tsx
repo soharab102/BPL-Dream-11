@@ -1,12 +1,10 @@
 // rsc
 import { TbCoinFilled } from "react-icons/tb";
 import logo from "../assets/logo.png";
-import { useState } from "react";
 
-const Nav = () => {
+const Nav = ({coin} : {coin: number}) => {
 
 
-const [coin, setCoin] = useState(5000);
 
   return (
     <nav className="bg-linear-65 from-sky-100 to-blue-700 h-20">
